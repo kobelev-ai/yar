@@ -1,25 +1,33 @@
 # Yar Version
 
-**Distribution version:** 3.1
-**Released:** 2026-10-14
+**Distribution version:** 4.0
+**Released:** 2026-12-12
 
-## 3.1 — separate task work folders from GTD
+## 4.0 — clean 3-folder root, dual-mode setup and Plaud MCP
 
-- Work materials and results stay in `tasks/<name>/`; action tracking lives in `ops/gtd/`.
-- Setup, demos, workflow instructions and data exclusions use `ops/gtd/todo.md`.
-- Verified migration moves Yar 3.0 data from `ops/tasks/`, preserving custom queues,
-  original files and backups. Yar 2.3 can migrate directly to the same layout.
+- Clean 3-folder workspace root: `inbox/` (single entry point for files and task
+  folders), `context/` (all owner data: `me/`, `projects/`, `people/`, `goals/`,
+  `journal/`, `meetings/`, `todo/`), and `system/` (scripts, templates, docs, tests).
+- Folder tasks drop into `inbox/<name>/` and move intact into `context/projects/<name>/`
+  with dated results and a continuation `README.md`, keeping `inbox/` clean.
+- Removed orphaned `ops/` and root `tasks/`; unified profile at `context/me/profile.md`
+  and action tracking at `context/todo/todo.md`.
+- Dual-mode `/setup`: offers Quick Start (2 min) or a conversational 5–7 question
+  guided interview, preserving all v3.1 create-if-missing data safety rules, plus
+  explicit assistant persona (name, grammatical gender, tone) in `context/me/preferences.md`.
+- Official Plaud MCP workflow (`.claude/skills/plaud-sync/SKILL.md`, `source_id`
+  deduplication in `context/meetings/index.json`) + optional background sync script
+  using `@plaud-ai/cli` (`system/scripts/plaud_sync/`). Legacy IMAP fetcher moved to
+  `system/scripts/email_transcript_fetcher/` as fallback.
+- Verified `migrate` upgrades v2.3, v3.0 and v3.1 workspaces directly to v4.0 with
+  SHA-256 backups, conflict detection and rollback.
 
-## 3.0 — folder tasks and durable context
+## Older distributions
 
-- Work folders under `tasks/`, checked artifacts and README continuation pointers.
-- Single operational list at `ops/tasks/todo.md`; separate confirmation queues.
-- Preserved originals in inbox/meetings; summaries and normalized transcripts are derivatives.
-- Task-first setup, create-if-missing initialization and isolated synthetic demos.
-- Generic matching AGENTS/CLAUDE contracts; workflows use standard SKILL.md folders.
-- Owner data excluded from distribution; separate data-backup and upgrade instructions.
-- Optional tested Python workspace/migration helper with conflict checks and verified backups.
+- **3.1 (2026-10-14):** separated `tasks/` work folders from `ops/gtd/`.
+- **3.0 (2026-10-04):** folder tasks, confirmation queues, preserved originals.
+- **2.3 (2026-05-13):** initial public release.
 
-Older distribution: 2.3 (2026-05-13). The [upgrade guide](../docs/upgrade/README.md)
-explains preserving owner data and migrating old operational paths. Instance-specific
-history and package records are local files, created during setup or migration.
+See [upgrade guide](../system/docs/upgrade/README.md) for preserving owner data
+and migrating older paths. Instance-specific history and package records are local
+files created during setup or migration.

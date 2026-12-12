@@ -2,7 +2,9 @@
 .env
 .env.*
 !*.env.example
-scripts/plaud_fetcher/.env
+system/scripts/email_transcript_fetcher/.env
+system/scripts/plaud_sync/.env
+system/scripts/plaud_sync/state.json
 .mcp.json
 .mcp.json.local
 *.log
@@ -20,26 +22,28 @@ dist/
 build/
 .claude/settings.local.json
 
-# Owner data: publish templates, never live work
-/tasks/*
-!/tasks/README.md
+# Owner data: publish templates and structure, never live work
 /inbox/*
 !/inbox/.gitkeep
-/ops/gtd/*
-!/ops/gtd/.gitkeep
-/ops/meetings/*
-!/ops/meetings/.gitkeep
-/context/me.md
 /context/me/*
 !/context/me/.gitkeep
-/context/people/*
-!/context/people/_template.md
 /context/projects/*
-!/context/projects/_template.md
+!/context/projects/.gitkeep
+/context/people/*
+!/context/people/.gitkeep
 /context/goals/*
 !/context/goals/.gitkeep
+!/context/goals/archive/
+/context/goals/archive/*
+!/context/goals/archive/weekly/
+/context/goals/archive/weekly/*
+!/context/goals/archive/weekly/.gitkeep
 /context/journal/*
 !/context/journal/.gitkeep
+/context/meetings/*
+!/context/meetings/.gitkeep
+/context/todo/*
+!/context/todo/.gitkeep
 /demos/
 /.yar/installed.md
 /.yar/packages/*
@@ -49,8 +53,7 @@ build/
 /.yar/migrations/
 /.yar/qa/
 
-# Older instances until migration
-/ops/tasks/
-/tasks/todo.md
-/tasks/archive/
-/context/meetings/
+# Legacy paths from older instances (v2.3 / v3.0 / v3.1) until migration
+/context/me.md
+/tasks/
+/ops/

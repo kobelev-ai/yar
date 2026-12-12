@@ -1,24 +1,65 @@
 ---
 name: setup
-description: Configure Yar with the owner's language, profile and first real task while preserving existing files. Use for new setup or explicit reconfiguration.
+description: Configure Yar with Quick Start or a 5-7 question guided onboarding interview, assistant persona and Plaud MCP while preserving existing files. Use for new setup or explicit reconfiguration.
 ---
 
 # Set up Yar
 
-Read the root contract. Ask only the owner's name, language and first useful task
-if unknown. Existing profile and answers in the conversation are sufficient.
-Run `python3 scripts/yar_workspace.py init` from the selected workspace, or create
-only missing files from templates if Python is unavailable. Never overwrite an
-existing todo, memory, index, README, profile or installation registry.
-Keep the shared root AGENTS/CLAUDE files generic; store owner details in
-`context/me.md` and `context/me/preferences.md`. Reconfiguration changes only
-explicitly requested profile fields, preserving everything else. Preserve an
-original before editing an existing owner file. Don't run git add/commit on data.
+Read the root contract (`AGENTS.md` / `CLAUDE.md`). Match the owner's language.
 
-Help the owner put actual materials in `tasks/<name>/`, then use the task workflow
-to produce their first result. The owner may name an existing folder instead.
-Profile completeness, goals, people cards and a brain dump can follow when useful;
-none is a prerequisite for doing the first task. Set up integrations only if asked.
-Mention inbox for incoming files and the single action list for ongoing commitments.
-Use setup-wizard only if the host supports subagents; otherwise follow this workflow
-in the main assistant. Don't replace the owner's chosen model or application.
+## Safety rules (always apply)
+
+1. Run `python3 system/scripts/yar_workspace.py init` from the selected workspace
+   (or create only missing files from `system/templates/` if Python is unavailable).
+2. If `init` reports legacy paths (`ops/tasks/`, `ops/gtd/`, `ops/meetings/`,
+   `tasks/`, `context/me.md`), stop and offer `python3 system/scripts/yar_workspace.py migrate`
+   before creating a second task list.
+3. Never overwrite an existing `context/todo/todo.md`, `context/me/profile.md`,
+   `context/me/decisions.md`, `context/meetings/index.json`, `speaker_mappings.json`
+   or `.yar/installed.md`. On reconfiguration, update only explicitly requested
+   profile/preference fields and preserve originals first.
+4. Keep root `AGENTS.md`/`CLAUDE.md` generic — owner details live strictly in
+   `context/me/profile.md` and `context/me/preferences.md`.
+5. Never run `git add` or `git commit` on owner data. Don't replace the owner's
+   chosen model or application.
+
+## Choose onboarding mode
+
+- **If the owner already gave a concrete task or materials in `inbox/`:** run
+  **Quick Start** — ask only missing name/language (and optional assistant name/tone),
+  initialize missing workspace files, and immediately run `.claude/skills/task/SKILL.md`
+  to deliver the first result in `context/projects/<name>/`.
+- **If the owner asked to set up Yar / get acquainted (`/setup`):** explicitly
+  offer two options:
+  1. **Quick Start (2 min):** name, language, assistant persona → jump straight
+     into the first real task from `inbox/`.
+  2. **Guided Interview (5–7 min, conversational, ONE question at a time):**
+     ask each question sequentially (never dump all 7 at once); accept short
+     answers and use sensible defaults:
+     1. **Name & Role:** How should I address you, and what do you do (role/practice/company)?
+     2. **Assistant Persona:** Keep **Yar** (default: in Russian — masculine gender,
+        direct peer tone «ты»; in English — direct colleague tone) or choose
+        another name, grammatical gender and tone? Record explicitly in
+        `context/me/preferences.md`.
+     3. **Focus Areas & Goals:** What are your 2–3 main focus areas and key goals
+        for this quarter? → `context/me/profile.md` and `context/goals/quarterly.md`.
+     4. **Active Projects:** What are your 2–5 key projects right now? → Create
+        `context/projects/<Project>/README.md` from `system/templates/project.md.template`.
+     5. **Key People:** Who do you work with most often (names & roles)? → Create
+        `context/people/<Person>.md` from `system/templates/person.md.template`.
+     6. **Meeting Recorder & Plaud MCP:** Do you record meetings (Plaud, Otter,
+        etc.)? If Plaud → offer 2-minute setup via `.claude/skills/plaud-sync/SKILL.md`
+        (official Plaud MCP, OAuth — no email fetcher needed). If sensitive client
+        sessions (therapy, medical, legal) are mentioned, note consent/anonymization.
+     7. **Quick Brain Dump (optional):** Want to dump 3–5 current tasks, promises
+        or things you're waiting on into `context/todo/todo.md`? (Skip if they prefer.)
+
+## Wrap up
+
+Show the files created/updated and summarize the 3-folder mental model:
+- `inbox/` — drop any file, note, transcript or task folder here.
+- `context/` — where your projects, meetings, todo list and memory live.
+- `system/` — internal scripts and templates (you rarely need to open it).
+
+Use `setup-wizard` only if the host supports subagents; otherwise follow this
+workflow directly in the main assistant.

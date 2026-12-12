@@ -1,1 +1,1 @@
-{"permissions":{"allow":["Read","Write","Edit","Glob","Grep","Bash(python3 scripts/yar_workspace.py *)","Bash(date *)"]}}
+{"permissions":{"allow":["Read","Write","Edit","Glob","Grep","Bash(python3 system/scripts/yar_workspace.py *)","Bash(date *)"]}}

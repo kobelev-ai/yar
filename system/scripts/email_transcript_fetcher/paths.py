@@ -23,4 +23,4 @@ def transcript_paths(environment):
             raise ValueError("YAR_ROOT must be an absolute directory")
     else:
         root = next((p for p in (inbox, *inbox.parents) if (p / ".yar-root").is_file()), inbox.parent)
-    return inbox, (root / "ops/meetings/processed").resolve()
+    return inbox, (root / "context/meetings/processed").resolve()
