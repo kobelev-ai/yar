@@ -27,10 +27,18 @@ class WorkspaceTests(unittest.TestCase):
         return path
 
     def test_clean_three_folder_root(self):
-        visible_dirs = sorted(
-            p.name for p in REPO.iterdir()
-            if p.is_dir() and not p.name.startswith(".")
-        )
+        tracked = subprocess.run(
+            ["git", "ls-files"],
+            cwd=REPO,
+            text=True,
+            capture_output=True,
+            check=True,
+        ).stdout.splitlines()
+        visible_dirs = sorted({
+            p.split("/", 1)[0]
+            for p in tracked
+            if "/" in p and not p.startswith(".")
+        })
         self.assertEqual(visible_dirs, ["context", "inbox", "system"])
 
     def test_reinitialization_preserves_all_existing_data(self):
