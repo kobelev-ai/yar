@@ -3,11 +3,11 @@
 <plist version="1.0">
 <dict>
     <key>Label</key>
-    <string>com.helm.plaud-fetcher</string>
+    <string>com.yar.email-transcript-fetcher</string>
     <key>ProgramArguments</key>
     <array>
         <string>/usr/bin/python3</string>
-        <string>{{WORKSPACE_PATH}}/scripts/plaud_fetcher/fetch_plaud.py</string>
+        <string>{{WORKSPACE_PATH}}/system/scripts/email_transcript_fetcher/fetch_email_transcripts.py</string>
     </array>
     <key>WorkingDirectory</key>
     <string>{{WORKSPACE_PATH}}</string>
@@ -16,8 +16,8 @@
     <key>KeepAlive</key>
     <true/>
     <key>StandardOutPath</key>
-    <string>{{WORKSPACE_PATH}}/scripts/plaud_fetcher/stdout.log</string>
+    <string>{{WORKSPACE_PATH}}/system/scripts/email_transcript_fetcher/stdout.log</string>
     <key>StandardErrorPath</key>
-    <string>{{WORKSPACE_PATH}}/scripts/plaud_fetcher/stderr.log</string>
+    <string>{{WORKSPACE_PATH}}/system/scripts/email_transcript_fetcher/stderr.log</string>
 </dict>
 </plist>

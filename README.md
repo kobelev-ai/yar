@@ -1,23 +1,40 @@
 # Yar — a folder that helps you get work done
 
-Put materials in a folder, ask your assistant for a result, and continue from the
-saved work next time. Yar adds rules, a simple work structure and source-based
-memory to your own files. The reasoning model and the application can change;
-your materials and results remain yours.
+Drop materials into `inbox/`, ask your assistant for a result, and continue from
+the saved work in `context/projects/` next time. Yar adds clear rules, a clean
+3-folder structure and source-based memory to your own files. Models and apps can
+change; your materials and results stay yours.
 
-## Start with one real task
+## Clean 3-folder workspace
 
-Clone this repository and open the folder in your agent application:
+```text
+inbox/                  Single entry point: drop files, notes, transcripts or task folders
+context/                All your data (backup = inbox/ + context/)
+  projects/             Active projects & processed task folders (sources + results + README)
+  meetings/             Transcript originals, summaries, index and speaker map
+  todo/                 Single action list (todo.md), review queues and archive
+  me/                   Profile, preferences (incl. assistant persona), decisions, boundaries
+  people/               People cards
+  goals/                Quarterly and weekly goals
+  journal/              Notes and reflections
+system/                 Distribution internals: helper scripts, templates, docs, tests
+```
+
+## Quick start
+
+Clone the repository and open the folder in your AI assistant:
 
 ```bash
 git clone https://github.com/kobelev-ai/yar.git my-assistant
 cd my-assistant
 ```
 
-Create a folder in `tasks/` and drop in the materials:
+### Option 1: Start with a real task right away
+
+Drop a folder of materials into `inbox/`:
 
 ```text
-tasks/
+inbox/
   Compare_proposals/
     Proposal A.pdf
     Proposal B.xlsx
@@ -25,121 +42,97 @@ tasks/
 ```
 
 Tell the assistant: **“Read the Yar rules. Compare the proposals in
-`tasks/Compare_proposals`: cost, scope and deadlines. Save a comparison and
-recommendation in that folder, and list what we still need to know.”**
+`inbox/Compare_proposals`: cost, scope and deadlines. Save a comparison and
+recommendation, move the completed work into `context/projects/`, and list what
+we still need to know.”**
 
-No task form is required. The assistant preserves the inputs, saves the result
-and maintains a short README with the current status and where to continue.
-Nested folders are welcome. Other folders can also be selected as work contexts.
-File formats depend on the tools available in your agent application.
+The assistant moves the bundle intact into `context/projects/Compare_proposals/`
+(keeping `inbox/` clean), saves a dated result alongside the preserved inputs,
+and maintains a short `README.md` with status and where to continue.
 
-## Applications and setup
+### Option 2: Guided onboarding (`/setup`)
 
-- **Claude Code:** reads `CLAUDE.md`; workflows are in `.claude/skills/<name>/SKILL.md`.
-  Start `claude` and say `/setup`, or simply ask to configure Yar and do your task.
-- **Codex:** reads `AGENTS.md`. Ask it to set up Yar or solve a folder task in
-  plain language. This distribution doesn't require Claude-specific subagents.
-- **Other folder-enabled assistants:** give access to the folder and explicitly
-  ask them to read `AGENTS.md`. Check file/tool support and permissions first.
-  Native commands and automatic instruction loading vary by application.
+Ask `/setup` (or “set up Yar and let's get acquainted”). Yar offers two modes:
+- **Quick Start (2 min):** your name, language, assistant name/tone → jump straight into your first task.
+- **Guided Interview (5–7 questions, one at a time):** role, assistant persona,
+  focus areas, key projects, key people, meeting recorder (Plaud MCP) and an
+  optional brain dump into `context/todo/todo.md`.
 
-Setup asks your name, preferred language and first task. You can fill in the
-rest of your profile, projects and goals as you work. It creates only missing
-workspace files and preserves existing tasks, memory and source materials.
-Python 3.10+ is needed for the optional setup, demo and upgrade helper:
+Setup creates only missing files and never overwrites existing tasks, memory or
+source materials. Optional Python 3.10+ helper:
 
 ```bash
-python3 scripts/yar_workspace.py init
+python3 system/scripts/yar_workspace.py init
 ```
 
-## Three things to remember
+## Applications and prerequisites
 
-- `tasks/` — **“Here are the materials; help me produce this result.”**
-- `inbox/` — **“This arrived; help me figure out where it belongs.”**
-- `ops/gtd/todo.md` — your single list of actions, promises and things awaited.
+- **Claude Code:** reads `CLAUDE.md`; workflows live in `.claude/skills/<name>/SKILL.md`.
+- **Codex / ChatGPT Desktop:** reads `AGENTS.md`. Ask to set up Yar or solve a
+  folder task in plain language.
+- **Antigravity (`agy`) / other folder-enabled assistants:** open the folder and
+  point the agent to `AGENTS.md`.
 
-`ops/gtd/` holds the whole action-tracking system: todo, review queues and
-archives. `tasks/` holds the source materials and results of individual requests.
+Before a live onboarding session, check: up-to-date OS/app, active assistant
+subscription, and login to your meeting recorder (if using Plaud).
 
-After a work session, the current result is linked from its task or project
-README. Say “continue the proposal comparison” to resume. A requested briefing
-checks dated records instead of treating an old focus or plan as today's.
+## Meeting transcripts with Plaud MCP (recommended)
 
-## Try a demo
+Yar works natively with the official **Plaud MCP** (OAuth 2.0, zero email setup):
 
-Ask `/demo` in Claude Code or “create an isolated Yar demo” in another assistant:
+- **ChatGPT / Codex Desktop & Claude Web / Desktop:** add the **Plaud** connector (`https://mcp.plaud.ai/mcp`) in Connectors/Apps and authorize.
+- **Antigravity (`agy`):** `agy mcp add plaud https://mcp.plaud.ai/mcp`, then run `/mcp` → `plaud` → Authenticate.
+- **Claude Code / Cursor / Windsurf / Zed:** run `npx -y @plaud-ai/mcp@latest install` and restart your client.
+
+Once connected, ask Yar: **“sync new meetings from Plaud”** (follows `.claude/skills/plaud-sync/SKILL.md`).
+For optional 30-minute background polling without burning LLM tokens, see
+[system/scripts/plaud_sync/](system/scripts/plaud_sync/README.md) (uses official `@plaud-ai/cli`).
+For non-Plaud recorders that email transcripts, a legacy IMAP fallback lives in
+[system/scripts/email_transcript_fetcher/](system/scripts/email_transcript_fetcher/README.md).
+
+> **Privacy note:** If you record confidential client sessions (therapy, medical,
+> legal), ensure participant consent and consider anonymizing sensitive details
+> before sending transcripts to cloud services or models.
+
+## Try an isolated demo
+
+Ask `/demo` or run:
 
 ```bash
-python3 scripts/yar_workspace.py demo
+python3 system/scripts/yar_workspace.py demo
 ```
 
-The helper creates a separate workspace under `demos/` and prints its path.
-Open that folder to compare two fictional supplier proposals. Your real profile,
-tasks and meeting files remain in your main workspace. Demo data is synthetic;
-the assistant still has to perform the comparison.
+Creates a separate synthetic workspace under `demos/` with `inbox/Compare_proposals/`
+and two fictional supplier offers. Your live `inbox/` and `context/` stay untouched.
 
 ## Workflows
 
 | Request | What happens |
 |---|---|
-| “Solve this folder task” / `/task <folder>` | Read sources, produce a checked artifact, save a continuation pointer |
-| “Process inbox” / `/inbox` | Route loose inputs and bundles; preserve originals |
-| “Process this meeting” | Index the source, produce a summary, extract actions and confirmation candidates |
-| “Give me a briefing” | Review relevant tasks, dates, goals and waiting-for items |
+| “Set up Yar” / `/setup` | Choose Quick Start or 5–7 question guided interview; configure persona & Plaud |
+| “Solve this folder task” / `/task <folder>` | Move `inbox/<name>/` → `context/projects/<name>/`, produce checked artifact & README |
+| “Process inbox” / `/inbox` | Route loose files, transcripts and task bundles; preserve originals |
+| “Sync Plaud meetings” / `/plaud-sync` | Pull new recordings via Plaud MCP (deduped by `source_id`) |
+| “Process this meeting” | Index transcript, create summary, extract actions and confirmation candidates |
+| “Give me a briefing” | Review verified tasks, dates, goals and waiting-for items |
 | `/status`, `/brief <project>`, `/review` | Overview, project brief and confirmed review of open work |
-| “Install this recipe” / `/pkg-installer <file>` | Authorized installation, prerequisites and package record |
+| “Install this recipe” / `/pkg-installer <file>` | Authorized package installation recorded in `.yar/installed.md` |
 
-Slash commands above are Claude Code workflows. Other assistants can follow the
-same workflow files through a plain-language request and available tools.
+## Data, backups and upgrades
 
-## Structure
+All your live data lives strictly inside `inbox/` and `context/` (excluded from
+Git by `.gitignore`). Git commits do **not** back up ignored files — back up
+`inbox/` and `context/` separately.
 
-```text
-tasks/                    Work folders: inputs, results, current README
-inbox/                    Incoming files and bundles
-ops/
-  gtd/todo.md             Actions and commitments
-  gtd/review/             Candidates awaiting owner confirmation
-  meetings/               Transcript originals, summaries and index
-context/                  Profile, confirmed memory, projects, people and goals
-.yar/                     Distribution version and local instance state
-.claude/                  Claude Code workflows and agents
-AGENTS.md                 Shared work contract for folder-enabled agents
-scripts/                  Optional workspace helper and integrations
-templates/                Empty templates and fictional demo inputs
+Upgrading from Yar 2.3, 3.0 or 3.1? Run the verified migrator (SHA-256 backup +
+conflict check + rollback):
+
+```bash
+python3 system/scripts/yar_workspace.py migrate
+python3 system/scripts/yar_workspace.py migrate --apply
 ```
 
-## Memory with sources
-
-Yar keeps original transcripts and documents alongside derived summaries. It
-uses indexes and current pointers to find relevant evidence. Decisions about
-personal memory and possible completion signals extracted from meetings are
-kept in separate queues until you confirm them. Direct explicit instructions
-in a conversation can be recorded immediately.
-
-A larger archive can improve answers when the assistant finds the right source
-and checks its date. Keeping files alone doesn't guarantee recall or accuracy.
-
-## Data, backups and updates
-
-The repository contains the distribution and synthetic examples. Workspace data
-is excluded from Git by default. Git history does **not** back up ignored files;
-make a separate backup of the whole working folder. The helper makes a verified
-local backup of files it moves during an upgrade. See [upgrade instructions](docs/upgrade/README.md).
-
-Files are stored in your folder. When using a cloud model, the application may
-send relevant file contents to that provider. Sync, storage and model processing
-are separate choices. Define processing boundaries in `context/me/boundaries.md`.
-
-Switching models keeps the files. Switching applications also requires checking
-instruction loading, tools, supported formats and access to the workspace.
-
-## Extending Yar
-
-Add a task, a project or an authorized recipe. Workflows are plain Markdown;
-adapt them to your role. [Folder-task workflow](.claude/skills/task/SKILL.md) and
-[upgrade guide](docs/upgrade/README.md) describe the working rules. Optional
-transcript fetching uses `scripts/plaud_fetcher/` and is configured separately.
+See [system/docs/upgrade/README.md](system/docs/upgrade/README.md).
 
 ## License
 
